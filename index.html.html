@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yılbaşı Odası 🎄</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e3f20;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    h1 { margin-bottom: 12px; text-shadow: 0 2px 6px rgba(0,0,0,0.4); font-size: 1.8rem; text-align: center; }
+
+    .kontrol-paneli {
+      background-color: #b71c1c;
+      padding: 14px 18px;
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      margin-bottom: 16px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .kontrol-paneli input { padding: 10px 14px; border-radius: 10px; border: 2px solid #fff; font-size: 1rem; outline: none; width: 180px; }
+
+    .emoji-secici { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+
+    .emoji-btn {
+      background: #fff;
+      border: 3px solid transparent;
+      border-radius: 10px;
+      font-size: 1.4rem;
+      padding: 4px 8px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .emoji-btn:hover { transform: scale(1.1); }
+    .emoji-btn.secili { border-color: #2e7d32; background-color: #e8f5e9; transform: scale(1.15); }
+
+    .katil-btn {
+      background-color: #2e7d32;
+      color: #fff;
+      border: 2px solid #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    .katil-btn:hover { background-color: #1b5e20; transform: scale(1.04); }
+
+    .oda {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      height: 480px;
+      flex-shrink: 0;
+      background: linear-gradient(to bottom, #c62828 0%, #c62828 62%, #2e7d32 62%, #1b5e20 100%);
+      border: 6px solid #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+
+    .suslemeler { position: absolute; top: 8px; left: 0; width: 100%; display: flex; justify-content: space-around; font-size: 2.3rem; z-index: 2; pointer-events: none; }
+
+    .duvar-yazisi {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: #fff8e1;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      white-space: nowrap;
+      z-index: 2;
+      user-select: none;
+    }
+
+    .pencere {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 155px;
+      background: linear-gradient(to bottom, #1a237e, #3949ab);
+      border: 8px solid #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: inset 0 0 15px rgba(255,255,255,0.3);
+      z-index: 1;
+    }
+    .pencere::before, .pencere::after { content: ""; position: absolute; background: #fff; z-index: 2; }
+    .pencere::before { width: 6px; height: 100%; left: 50%; transform: translateX(-50%); }
+    .pencere::after { height: 6px; width: 100%; top: 50%; transform: translateY(-50%); }
+
+    .hali {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 62px;
+      background-color: #b71c1c;
+      border: 4px dashed #fff8e1;
+      border-radius: 50%;
+      opacity: 0.92;
+      z-index: 1;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .agac-alani { position: absolute; left: 35px; bottom: 85px; display: flex; flex-direction: column; align-items: center; z-index: 2; user-select: none; }
+    .agac { font-size: 11rem; line-height: 0.9; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.3)); }
+    .hediyeler { font-size: 2.6rem; margin-top: -18px; letter-spacing: -4px; }
+
+    .koltuk {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 115px;
+      font-size: 7rem;
+      z-index: 2;
+      filter: drop-shadow(0 6px 6px rgba(0,0,0,0.3));
+      user-select: none;
+    }
+
+    .masa-alani {
+      position: absolute;
+      right: 45px;
+      bottom: 105px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      z-index: 2;
+      filter: drop-shadow(0 6px 6px rgba(0,0,0,0.3));
+      user-select: none;
+    }
+    .sandalye { font-size: 4.8rem; line-height: 1; }
+    .css-masa { position: relative; width: 96px; height: 58px; }
+    .fincan { position: absolute; top: -34px; left: 50%; transform: translateX(-50%); font-size: 2.2rem; }
+    .masa-ust { position: absolute; top: 0; left: 0; width: 100%; height: 14px; background-color: #795548; border: 2px solid #4e342e; border-radius: 4px; z-index: 2; }
+    .masa-ayak { position: absolute; top: 12px; width: 10px; height: 46px; background-color: #5d4037; border-radius: 2px; }
+    .masa-ayak.sol { left: 10px; }
+    .masa-ayak.sag { right: 10px; }
+
+    .karakter {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 3;
+      animation: zipla 0.5s ease-out;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    .karakter:active { cursor: grabbing; z-index: 10; }
+    .karakter-emoji { font-size: 2.8rem; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.35)); }
+    .karakter-isim {
+      background-color: #fff;
+      color: #b71c1c;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      border: 2px solid #2e7d32;
+      white-space: nowrap;
+      margin-top: -2px;
+    }
+
+    @keyframes zipla {
+      0% { transform: scale(0.3) translateY(20px); opacity: 0; }
+      70% { transform: scale(1.1) translateY(-6px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .kar { position: absolute; top: -20px; color: #fff; user-select: none; pointer-events: none; z-index: 1; animation: yagis linear infinite; }
+
+    @keyframes yagis { to { transform: translateY(180px) rotate(360deg); } }
+
+    .bilgi-notu { margin-top: 10px; font-size: 0.9rem; color: #e8f5e9; text-align: center; }
+
+    /* YENİ: Fal kutusu */
+    #falKutusu { margin-top: 12px; font-size: 1.2rem; text-align: center; min-height: 1.6em; }
+
+    /* Karakter oluşturucu */
+    .olusturucu { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+    .olusturucu select { padding: 6px; border-radius: 8px; }
+    .kontrol-paneli .olusturucu input { width: auto; padding: 0; vertical-align: middle; }
+    .kontrol-paneli .olusturucu input[type=color] { width: 34px; height: 28px; }
+    #onizleme { background: #fff; border-radius: 10px; padding: 16px 12px 4px; }
+
+    .figur { position: relative; width: 44px; height: 74px; }
+    .figur i { position: absolute; display: block; box-sizing: border-box; }
+    .bas { left: 8px; top: 8px; width: 28px; height: 26px; background: var(--ten); border-radius: 6px; }
+    .saclar { left: 6px; top: 5px; width: 32px; height: 10px; background: var(--sac); border-radius: 8px 8px 2px 2px; }
+    .arkasac { left: 5px; top: 8px; width: 34px; height: 34px; background: var(--sac); border-radius: 10px; }
+    .goz { top: 18px; width: 5px; height: 5px; background: var(--goz); border-radius: 50%; }
+    .goz.sol { left: 14px; } .goz.sag { left: 25px; }
+    .sakal { left: 10px; top: 25px; width: 24px; height: 12px; background: var(--sac); border-radius: 2px 2px 12px 12px; }
+    .agiz { left: 18px; top: 27px; width: 8px; height: 3px; background: #a33; }
+    .gozlukler { left: 12px; top: 16px; width: 20px; height: 9px; border: solid #111; border-width: 2px 6px; opacity: 0.8; }
+
+    .govde { left: 9px; top: 34px; width: 26px; height: 21px; background: var(--kazak); border-radius: 5px 5px 0 0; }
+    .kol { top: 35px; width: 6px; height: 19px; border-radius: 3px; background: var(--ten); }
+    .kol.sol { left: 3px; } .kol.sag { left: 35px; }
+    .kazak .kol { background: var(--kazak); }
+    .kazak .govde { border-bottom: 4px dotted #fff; }
+    .tisort .kol { background: linear-gradient(var(--kazak) 45%, var(--ten) 45%); }
+    .askili .govde { background: linear-gradient(90deg, var(--ten) 15%, var(--kazak) 15%, var(--kazak) 30%, var(--ten) 30%, var(--ten) 70%, var(--kazak) 70%, var(--kazak) 85%, var(--ten) 85%); }
+    .askili .govde::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; bottom: 0; background: var(--kazak); }
+
+    .bacak { top: 54px; width: 9px; height: 15px; background: var(--ten); }
+    .bacak.sol { left: 11px; } .bacak.sag { left: 24px; }
+    .pantolon .bacak { background: var(--alt); }
+    .pantolon .altparca { left: 11px; top: 53px; width: 22px; height: 5px; background: var(--alt); }
+    .etek .altparca { left: 6px; top: 53px; width: 32px; height: 12px; background: var(--alt); clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%); }
+    .sort .altparca { left: 10px; top: 53px; width: 24px; height: 9px; background: var(--alt); clip-path: polygon(0 0, 100% 0, 100% 100%, 58% 100%, 50% 45%, 42% 100%, 0 100%); }
+    .ayak { top: 68px; width: 13px; height: 6px; background: var(--ayakkabi); border-radius: 4px 4px 2px 2px; border: 1px solid #fff; }
+    .ayak.sol { left: 8px; } .ayak.sag { left: 23px; }
+
+    .atkiboyun { left: 8px; top: 32px; width: 28px; height: 7px; background: var(--atki); border-radius: 3px; }
+    .atkiuc { left: 26px; top: 37px; width: 7px; height: 16px; background: var(--atki); border-bottom: 3px dotted #fff; }
+    .noel { left: 8px; top: -8px; border-left: 14px solid transparent; border-right: 14px solid transparent; border-bottom: 18px solid #d50000; width: 28px; }
+    .noel::after { content: ""; position: absolute; left: -15px; top: 14px; width: 30px; height: 6px; background: #fff; }
+    .bere { left: 7px; top: 0; width: 30px; height: 13px; background: #7b1fa2; border-radius: 15px 15px 2px 2px; border-bottom: 4px solid #ce93d8; }
+    .bere::after { content: ""; position: absolute; left: 11px; top: -6px; width: 8px; height: 8px; background: #fff; border-radius: 50%; }
+    .geyik { left: 6px; top: -9px; width: 32px; height: 14px; border: solid #8d5524; border-width: 0 4px 2px; }
+    .tac { left: 9px; top: -6px; width: 26px; height: 13px; background: #ffca28; clip-path: polygon(0 0, 25% 50%, 50% 0, 75% 50%, 100% 0, 100% 100%, 0 100%); }
+  </style>
+</head>
+<body>
+
+  <h1>🎄 Yılbaşı Odası ❄️</h1>
+
+  <div class="kontrol-paneli">
+    <input type="text" id="isimInput" placeholder="İsmini yaz..." maxlength="15" />
+    <div class="olusturucu">
+      <label>Ten <input type="color" id="ten" value="#f1c27d"></label>
+      <label>Saç <input type="color" id="sac" value="#4e342e"></label>
+      <label>Göz <input type="color" id="goz" value="#2e7d32"></label>
+      <select id="sacTipi"><option value="kisa">Kısa saç</option><option value="uzun">Uzun saç</option></select>
+      <label><input type="checkbox" id="sakal"> Sakal</label>
+      <label><input type="checkbox" id="gozluk"> Gözlük</label>
+      <select id="sapka"><option value="noel">Noel şapkası</option><option value="bere">Bere</option><option value="geyik">Geyik boynuzu</option><option value="tac">Taç</option><option value="">Şapkasız</option></select>
+      <label><input type="checkbox" id="atki"> Atkı</label> <input type="color" id="atkiRenk" value="#d50000">
+      <select id="ustTipi"><option value="kazak">Kazak</option><option value="tisort">Tişört</option><option value="askili">Askılı</option></select>
+      <input type="color" id="kazak" value="#1565c0">
+      <select id="altTipi"><option value="pantolon">Pantolon</option><option value="etek">Etek</option><option value="sort">Şort</option></select>
+      <input type="color" id="alt" value="#263238">
+      <label>Ayakkabı <input type="color" id="ayakkabi" value="#111111"></label>
+      <div id="onizleme"></div>
+    </div>
+    <input type="text" id="beklentiInput" placeholder="2027'den beklentin?" maxlength="80" />
+    <button class="katil-btn" id="katilBtn">Katıl</button>
+  </div>
+
+  <div class="oda" id="oda">
+    <div class="suslemeler">
+      <span>🔴</span><span>✨</span><span>🟢</span><span>🔔</span><span>🔴</span><span>✨</span><span>🟢</span><span>🔔</span><span>🔴</span>
+    </div>
+    <div class="duvar-yazisi">✨ Mutlu Yıllar 2027 ✨</div>
+    <div class="pencere" id="pencere"></div>
+    <div class="hali"></div>
+    <div class="agac-alani">
+      <div class="agac">🎄</div>
+      <div class="hediyeler">🎁🎁🎁</div>
+    </div>
+    <div class="koltuk" title="Koltuk">🛋️</div>
+    <div class="masa-alani">
+      <span class="sandalye" title="Sandalye">🪑</span>
+      <div class="css-masa" title="Masa">
+        <span class="fincan">☕</span>
+        <div class="masa-ust"></div>
+        <div class="masa-ayak sol"></div>
+        <div class="masa-ayak sag"></div>
+      </div>
+      <span class="sandalye" title="Sandalye">🪑</span>
+    </div>
+  </div>
+
+  <!-- YENİ: Falın görüneceği yer -->
+  <p id="falKutusu"></p>
+
+  <p class="bilgi-notu">İsmini yaz, karakterini seç, <strong>Katıl</strong> butonuna bas ve karakterini odada istediğin yere sürükle!</p>
+
+  <script>
+    const isimInput = document.getElementById('isimInput');
+    const emojiButonlari = document.querySelectorAll('.emoji-btn');
+    const katilBtn = document.getElementById('katilBtn');
+    const oda = document.getElementById('oda');
+    const pencere = document.getElementById('pencere');
+
+    const al = id => document.getElementById(id);
+
+    // Seçimlere göre karakteri parçalardan oluşturur
+    function figurYap() {
+      const parca = sinif => '<i class="' + sinif + '"></i>';
+      const renkler = ['ten', 'sac', 'goz', 'kazak', 'alt', 'ayakkabi']
+        .map(id => '--' + id + ':' + al(id).value).join(';') + ';--atki:' + al('atkiRenk').value;
+
+      return '<div class="figur ' + al('ustTipi').value + ' ' + al('altTipi').value + '" style="' + renkler + '">'
+        + (al('sacTipi').value === 'uzun' ? parca('arkasac') : '')
+        + parca('bas') + parca('saclar') + parca('goz sol') + parca('goz sag')
+        + (al('sakal').checked ? parca('sakal') : '') + parca('agiz')
+        + (al('gozluk').checked ? parca('gozlukler') : '')
+        + parca('kol sol') + parca('kol sag') + parca('govde')
+        + parca('bacak sol') + parca('bacak sag') + parca('altparca')
+        + parca('ayak sol') + parca('ayak sag')
+        + (al('atki').checked ? parca('atkiboyun') + parca('atkiuc') : '')
+        + (al('sapka').value ? parca(al('sapka').value) : '')
+        + '</div>';
+    }
+
+    function onizle() { al('onizleme').innerHTML = figurYap(); }
+    document.querySelector('.olusturucu').addEventListener('input', onizle);
+    onizle();
+
+    katilBtn.addEventListener('click', function () {
+      const isim = isimInput.value.trim();
+      if (isim === '') {
+        alert('Lütfen önce ismini yaz!');
+        return;
+      }
+
+      const karakter = document.createElement('div');
+      karakter.classList.add('karakter');
+      karakter.style.left = Math.floor(Math.random() * 75) + 10 + '%';
+      karakter.style.bottom = Math.floor(Math.random() * 110) + 20 + 'px';
+      karakter.innerHTML = `
+        ${figurYap()}
+        <div class="karakter-isim">${isim}</div>
+      `;
+
+      oda.appendChild(karakter);
+      suruklenebilirYap(karakter);
+      falYaz(isim); // YENİ
+
+      isimInput.value = '';
+    });
+
+    isimInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') katilBtn.click();
+    });
+
+    function suruklenebilirYap(eleman) {
+      let surukleniyor = false;
+      let ofsetX = 0;
+      let ofsetY = 0;
+
+      eleman.addEventListener('pointerdown', function (e) {
+        surukleniyor = true;
+        eleman.setPointerCapture(e.pointerId);
+        const rect = eleman.getBoundingClientRect();
+        ofsetX = e.clientX - rect.left;
+        ofsetY = e.clientY - rect.top;
+      });
+
+      eleman.addEventListener('pointermove', function (e) {
+        if (!surukleniyor) return;
+        const odaRect = oda.getBoundingClientRect();
+        let yeniSol = e.clientX - odaRect.left - ofsetX;
+        let yeniUst = e.clientY - odaRect.top - ofsetY;
+        yeniSol = Math.max(0, Math.min(yeniSol, oda.clientWidth - eleman.offsetWidth));
+        yeniUst = Math.max(0, Math.min(yeniUst, oda.clientHeight - eleman.offsetHeight));
+        eleman.style.left = yeniSol + 'px';
+        eleman.style.top = yeniUst + 'px';
+        eleman.style.bottom = 'auto';
+      });
+
+      function birak() { surukleniyor = false; }
+      eleman.addEventListener('pointerup', birak);
+      eleman.addEventListener('pointercancel', birak);
+    }
+
+    function karYagdir() {
+      const karTanesi = document.createElement('div');
+      karTanesi.classList.add('kar');
+      karTanesi.textContent = '❄';
+      karTanesi.style.left = Math.random() * 100 + '%';
+      karTanesi.style.fontSize = (Math.random() * 8 + 6) + 'px';
+      karTanesi.style.opacity = Math.random() * 0.7 + 0.3;
+      const sure = Math.random() * 4 + 4;
+      karTanesi.style.animationDuration = sure + 's';
+      pencere.appendChild(karTanesi);
+      setTimeout(function () { karTanesi.remove(); }, sure * 1000);
+    }
+
+    setInterval(karYagdir, 250);
+
+    // Yapay zeka ile yeni yıl falı
+    let apiAnahtari = '';
+
+    async function falYaz(isim) {
+      const kutu = document.getElementById('falKutusu');
+      const beklentiKutusu = document.getElementById('beklentiInput');
+      const beklenti = beklentiKutusu.value.trim() || "güzel bir yıl";
+      beklentiKutusu.value = '';
+
+      if (!apiAnahtari) apiAnahtari = (prompt("Gemini API anahtarını yapıştır:") || '').trim();
+      kutu.textContent = "🔮 Falın hazırlanıyor...";
+
+      const talimat = `${isim} adlı kişiye Türkçe, neşeli ve en fazla 2 cümlelik bir yeni yıl falı yaz. 2027 beklentisi: ${beklenti}`;
+
+      // İlk model cevap vermezse ikincisini dener
+      const modeller = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+      let sorun = "";
+
+      for (const model of modeller) {
+        try {
+          const cevap = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+            method: "POST",
+            signal: AbortSignal.timeout(20000),
+            headers: { "Content-Type": "application/json", "x-goog-api-key": apiAnahtari },
+            body: JSON.stringify({ contents: [{ parts: [{ text: talimat }] }] })
+          });
+          if (!cevap.ok) {
+            sorun = "Hata kodu: " + cevap.status;
+            // Anahtar hatalıysa bir dahaki sefere yeniden sorulsun
+            if ([400, 401, 403].includes(cevap.status)) apiAnahtari = '';
+            if (!apiAnahtari) break;
+            continue;
+          }
+          const veri = await cevap.json();
+          kutu.textContent = veri.candidates[0].content.parts.map(p => p.text || '').join('');
+          return;
+        } catch (hata) {
+          console.error(hata);
+          sorun = hata.message;
+        }
+      }
+
+      kutu.textContent = isim + ", yıldızlar şu an meşgul ama 2027 sana güzel gelecek ✨ (" + sorun + ")";
+    }
+  </script>
+
+</body>
+</html>
